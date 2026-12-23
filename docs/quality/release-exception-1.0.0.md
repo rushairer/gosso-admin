@@ -14,7 +14,7 @@ This authorizes proceeding with the `1.0.0` release publication and its document
 - **Automated gates remain mandatory:** CI, security/dependency/image scans, browser acceptance, automated Showcase parity and released-Gosso compatibility must pass for the final release commit. Failed scans, signatures or publication workflows are not waived and must not be hidden.
 - **Manual-first Showcase human certification is waived for publication only.** The certification ledger remains `needs-manual-recertification`. No reviewer, direct human rendered review or certification is fabricated.
 - **External Staging and target recovery/upgrade/rollback are waived for publication only.** Target Staging preflight/smoke, backup/restore, upgrade and rollback acceptance remain unperformed and unverified. Existing isolated local recovery evidence retains its original limited scope and does not fill the Staging gate.
-- **No production deployment is authorized or performed.** Production remains a separate state requiring explicit named authorization and its own receipts.
+- **Production deployment requires separate explicit authorization.** Such authorization was provided separately by the maintainer on 2026-12-23; the deployment is recorded below.
 - Existing checklist rows for unperformed work remain unchecked. This exception does not change runtime security controls, tests, thresholds, certification policy or repository rules.
 - Any independent approval absent from the release metadata PR is part of the requested publication exception; GitHub-enforced rules remain intact.
 
@@ -30,9 +30,13 @@ This authorizes proceeding with the `1.0.0` release publication and its document
 - **Release publication:** `v1.0.0` published on 2026-12-23 at release commit `68546040ad7011b79dcddff83aca2c864f57928a`; exact-SHA automated gates passed and independent artifact verification succeeded — see [release evidence](release-evidence-1.0.0/release-evidence.md).
 - **Manual-first Showcase certification:** not performed; ledger remains `needs-manual-recertification`; waived for publication only.
 - **External Staging, target backup/restore, upgrade/rollback:** unverified; waived for publication only.
-- **Production deployment:** not authorized and not performed.
+- **Production deployment:** performed on 2026-12-23 under separate explicit maintainer authorization (see addendum); this does not alter manual or Staging statuses.
 - **Support/LTS policy:** documented in [docs/SUPPORT.md](../SUPPORT.md) and [SECURITY.md](../../SECURITY.md); no commercial SLA and no separately maintained commercial LTS branch.
 
 ## Completion terminology
 
 Publication proceeded under this exception after the final automated checks and independent artifact verification. `Release Published` is separate from `Manual Certification Ready`, `Staging Ready`, `Recovery Verified` and `Production Deployed`. Full original release-train quality closure remains incomplete until those actual receipts exist.
+
+## 2026-12-23 production deployment addendum
+
+After publication and independent verification, the maintainer separately authorized production host access and operation. GOSSO Admin `v1.0.0` frontend and seed images were deployed with immutable digest pins; co-deployed Gosso and Gouno Blog images were pinned to the immutable digests of the post-release builds already running in production rather than downgraded. Pre-deployment configuration and database backups were retained, and the admin console, SSO/OIDC endpoints, blog and preserved private AI routes were verified. Host details and operational commands remain in private operator notes. Manual-first Showcase certification and external Staging/target recovery acceptance remain unverified.

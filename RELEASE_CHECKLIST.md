@@ -4,7 +4,7 @@ Use this checklist before tagging a release, publishing an image, or handing the
 
 ## 1.0.0 release gate (2026-12-23)
 
-This section is the current gate record for `1.0.0`. Earlier dated sections below are historical `0.7.25` receipts and do not certify `1.0.0`. See [the 1.0 gate matrix](docs/quality/release-plan-1.0.md), [the 2026-12-23 publication exception](docs/quality/release-exception-1.0.0.md) and [the 1.0.0 release evidence](docs/quality/release-evidence-1.0.0/release-evidence.md). Automated gates are recorded below for release commit `68546040ad7011b79dcddff83aca2c864f57928a`; unperformed manual, Staging, recovery and production checks stay unchecked.
+This section is the current gate record for `1.0.0`. Earlier dated sections below are historical `0.7.25` receipts and do not certify `1.0.0`. See [the 1.0 gate matrix](docs/quality/release-plan-1.0.md), [the 2026-12-23 publication exception](docs/quality/release-exception-1.0.0.md) and [the 1.0.0 release evidence](docs/quality/release-evidence-1.0.0/release-evidence.md). Automated gates are recorded below for release commit `68546040ad7011b79dcddff83aca2c864f57928a`; unperformed manual and Staging checks stay unchecked, while the separately authorized production deployment is recorded below.
 
 ### Automated gates — passed for release commit `6854604`
 
@@ -22,12 +22,12 @@ This section is the current gate record for `1.0.0`. Earlier dated sections belo
 - [x] AI-assisted rendered review recorded (150/150 browser acceptance, 32/32 paired Showcase parity) — [1.0 rendered review](docs/ui/1.0-rendered-review-2026-12-23.md); this is not maintainer human sign-off.
 - [x] Local disposable production-like rehearsal recorded (14/14 recovery checks, preflight, Compose config, local smoke) — [1.0 local rehearsal](docs/quality/1.0-local-rehearsal-2026-12-23.md); local scope only.
 
-### Manual, Staging and production gates — unchecked
+### Manual and Staging gates — unchecked; production deployment recorded
 
 - [ ] Manual-first Showcase certification — **not performed**; ledger remains `needs-manual-recertification`; waived for publication only under the 2026-12-23 exception.
 - [ ] Authorized external Staging preflight, smoke and operator acceptance — **unverified**; waived for publication only under the 2026-12-23 exception.
 - [ ] Target backup/restore, upgrade and rollback acceptance — **unverified**; waived for publication only under the 2026-12-23 exception.
-- [ ] Production deployment — **not authorized and not performed**.
+- [x] Production deployment — **performed on 2026-12-23** under separate explicit maintainer authorization using the released `v1.0.0` images pinned by immutable digest; backups and operational details retained in private operator notes and summarized in [release evidence](docs/quality/release-evidence-1.0.0/release-evidence.md).
 
 ### Documentation gates — completed in the documentation PR
 

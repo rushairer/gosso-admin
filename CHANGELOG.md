@@ -30,7 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Release notes
 
-- Published as [v1.0.0](https://github.com/rushairer/gosso-admin/releases/tag/v1.0.0) at release commit `68546040ad7011b79dcddff83aca2c864f57928a` under the 2026-12-23 maintainer publication exception, after mandatory CI, security, image, browser, parity and released-Gosso compatibility gates passed for that exact commit and independent artifact verification succeeded. Manual-first Showcase recertification remains `needs-manual-recertification` and external Staging, backup/restore, upgrade/rollback remain unverified; production deployment has not been authorized or performed.
+- Published as [v1.0.0](https://github.com/rushairer/gosso-admin/releases/tag/v1.0.0) at release commit `68546040ad7011b79dcddff83aca2c864f57928a` under the 2026-12-23 maintainer publication exception, after mandatory CI, security, image, browser, parity and released-Gosso compatibility gates passed for that exact commit and independent artifact verification succeeded. Manual-first Showcase recertification remains `needs-manual-recertification` and external Staging, backup/restore, upgrade/rollback remain unverified; production deployment was performed on 2026-12-23 under separate maintainer authorization and is recorded in the [release evidence](docs/quality/release-evidence-1.0.0/release-evidence.md).
 
 ## [0.7.25] - 2026-11-11
 

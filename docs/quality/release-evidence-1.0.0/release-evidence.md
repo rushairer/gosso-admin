@@ -10,9 +10,9 @@
 | Manual Certification Ready | **NO** — ledger remains `needs-manual-recertification`; waived for publication only under the [2026-12-23 exception](../release-exception-1.0.0.md) |
 | Staging Ready | **NO** — external Staging unverified; waived for publication only |
 | Recovery Verified | **Local rehearsal only** — 14/14 disposable recovery checks; not target Staging, historical upgrade or rollback acceptance |
-| Production Deployed | **NO** — not authorized and not performed |
+| Production Deployed | **YES** — deployed on 2026-12-23 under separate explicit maintainer authorization; see [Production deployment](#production-deployment) |
 
-This receipt records publication and independent verification. It does not turn unperformed manual, Staging, recovery/upgrade/rollback or production checks into passes.
+This receipt records publication, independent verification and production deployment. It does not turn unperformed manual, Staging or target recovery/upgrade/rollback checks into passes.
 
 ## Exact release commit and tag
 
@@ -62,10 +62,13 @@ Independent verification confirmed:
 - Local production-like rehearsal: [docs/quality/1.0-local-rehearsal-2026-12-23.md](../1.0-local-rehearsal-2026-12-23.md) — disposable PostgreSQL recovery 14/14 checks, production preflight exit 0 (1 expected warning), production Compose config exit 0, disposable local stack smoke (unauthenticated, authenticated and mutating) exit 0.
 - Both supporting runs executed against candidate `0cd5d6cdd8c538de3dcc67b5c4b8665caa0098ea`; the final release commit differs from that candidate only by documentation evidence and version metadata.
 
+## Production deployment
+
+On 2026-12-23, after publication and independent verification, the maintainer separately authorized production host access and deployment. GOSSO Admin was updated to the released `v1.0.0` frontend and seed images pinned by immutable digest; the co-deployed Gosso and Gouno Blog components were pinned to the immutable digests of the post-release builds already running in production rather than downgraded to older release tags. Configuration and database backups were taken before the update, the admin seed completed idempotently against the existing admin account, and public blog/SSO/OIDC entry points, the admin console asset, and preserved private AI reverse-proxy routes were verified after deployment. Operational host details, exact deployment commands and backups are retained in private operator notes, not in this public repository.
+
 ## Retained limits
 
 - Manual-first Showcase certification remains `needs-manual-recertification`; no human reviewer sign-off is claimed.
 - External Staging preflight, smoke and operator acceptance remain unverified.
 - Target backup/restore, historical upgrade and rollback acceptance remain unverified; local recovery evidence has a limited disposable scope only.
-- Production deployment has not been authorized or performed.
 - Automated green results and AI-assisted rendered review do not replace manual certification or Staging acceptance.
