@@ -2,6 +2,34 @@
 
 Use this checklist before tagging a release, publishing an image, or handing the stack to anyone outside local development.
 
+## 1.0.0 release gate (2026-12-23)
+
+This section is the current gate record for `1.0.0`. Earlier dated sections below are historical `0.7.25` receipts and do not certify `1.0.0`. See [the 1.0 gate matrix](docs/quality/release-plan-1.0.md) and [the 2026-12-23 publication exception](docs/quality/release-exception-1.0.0.md). Automated gates must be recorded for the final release commit; unperformed manual, Staging, recovery and production checks stay unchecked.
+
+### Automated gates — pending / to be recorded
+
+- [ ] Final version metadata is bumped to `1.0.0` by the coordinator and matches the release tag (not performed in the documentation PR).
+- [ ] Automated CI passes for the final release commit: format, lint, typecheck, unit/coverage tests, build and Seed Go tests/vet — exact-SHA run to be recorded.
+- [ ] Security gates pass for the final release commit: fail-closed npm audit, govulncheck, CodeQL, dependency review and container vulnerability scans — exact-SHA runs to be recorded.
+- [ ] Browser Acceptance and automated Showcase Parity pass for the final release commit — exact-SHA runs to be recorded; automated parity is not manual certification.
+- [ ] Released-Gosso compatibility passes against the exact signed Gosso `v1.7.2` image digest (OpenAPI `1.6.1`, schema `25`) — exact-SHA run to be recorded.
+- [ ] Frontend dependency baseline is recorded as exact `@gosso/client` `0.9.3` and `@gouno/ui` `0.4.9` with lockfile integrity and npm audit result.
+- [ ] Seed security baseline is recorded as Go `1.27.5` builder / Go `1.26.12` module floor with scan evidence (landing in the parallel security change).
+- [ ] Release images, Cosign signatures, SPDX/CycloneDX SBOMs, provenance and independent artifact verification are recorded after tag publication.
+
+### Manual, Staging and production gates — unchecked
+
+- [ ] Manual-first Showcase certification — **not performed**; ledger remains `needs-manual-recertification`; waived for publication only under the 2026-12-23 exception.
+- [ ] Authorized external Staging preflight, smoke and operator acceptance — **unverified**; waived for publication only under the 2026-12-23 exception.
+- [ ] Target backup/restore, upgrade and rollback acceptance — **unverified**; waived for publication only under the 2026-12-23 exception.
+- [ ] Production deployment — **not authorized and not performed**.
+
+### Documentation gates — completed in the documentation PR
+
+- [x] `docs/SUPPORT.md` and `SECURITY.md` define the `1.0.0` support, security-fix and LTS policy with no commercial SLA.
+- [x] `docs/COMPATIBILITY.md` records the `1.0.x` supported baseline (Gosso `1.7.2`, OpenAPI `1.6.1`, schema `25`, `@gosso/client` `0.9.3`, `@gouno/ui` `0.4.9`).
+- [x] `docs/quality/release-plan-1.0.md` and `docs/quality/release-exception-1.0.0.md` record gates, delegation scope and honest statuses.
+
 ## Security Gate
 
 - [ ] `./scripts/preflight.sh production` passes with zero failures.

@@ -10,6 +10,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Retain independently verified v0.7.25 publication evidence and actual image digests, while preserving the explicit manual/Staging publication exception and immutable release tag.
 
+## [1.0.0] - 2026-12-23
+
+### Added
+
+- First stable `1.0.0` release baseline with a documented support and LTS policy in `docs/SUPPORT.md` and a `1.0.x` compatibility baseline for Gosso `v1.7.2` (OpenAPI `1.6.1`, database schema `25`).
+- Explicit `1.0.0` release gate matrix in `docs/quality/release-plan-1.0.md` and publication exception record in `docs/quality/release-exception-1.0.0.md`.
+
+### Changed
+
+- Current frontend dependency baseline is exact `@gosso/client` `0.9.3` and `@gouno/ui` `0.4.9` on Node.js `>=24.15 <25`.
+- Compatibility documentation now describes the 1.0 SemVer contract: breaking changes require a major release, additive compatible changes are minor releases, and compatibility must be established with exact released artifacts and lockfile versions.
+- Updated `.env.production.example` to reference database schema version `25`, matching Gosso `v1.7.2` migrations through `0025_login_background_base64_limit`.
+- Support policy states that the latest `1.x` minor is supported, the previous `1.x` minor receives critical security fixes on a best-effort basis for 90 days after a newer minor is released, and no commercial SLA or separately maintained commercial LTS branch exists.
+
+### Security
+
+- `1.0.0` security baseline: Seed uses a Go `1.27.5` builder with a Go `1.26.12` module floor, and frontend dependencies are refreshed with npm audit required to pass (final exact dependency, scan and image evidence is recorded by the release gates).
+
+### Release notes
+
+- Published under the 2026-12-23 maintainer publication exception. Manual-first Showcase recertification remains `needs-manual-recertification` and external Staging, backup/restore, upgrade/rollback remain unverified; production deployment has not been authorized or performed. Automated CI, security, image, browser, parity and released-Gosso compatibility gates remain mandatory for the final release commit.
+
 ## [0.7.25] - 2026-11-11
 
 ### Added

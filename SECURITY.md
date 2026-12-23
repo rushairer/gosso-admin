@@ -2,7 +2,9 @@
 
 ## Supported versions
 
-Until the first stable release, only the latest tagged `0.x` release receives security fixes. After `1.0.0`, the support window and LTS policy will be published in `docs/SUPPORT.md`.
+As of `1.0.0` (2026-12-23), the latest released `1.x` minor line (including its latest patch) receives security fixes. The immediately previous `1.x` minor remains eligible for critical security fixes for 90 days after a newer minor is released, on a best-effort basis. Older `1.x` minors and all `0.x` releases are unsupported.
+
+There is no commercial SLA and no separately maintained commercial LTS branch; the latest `1.x` minor is the effective maintenance line. Any LTS designation will be published explicitly with its version, duration and scope. See [docs/SUPPORT.md](docs/SUPPORT.md) for the full support and LTS policy, and [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for the supported release baseline.
 
 ## Reporting a vulnerability
 
