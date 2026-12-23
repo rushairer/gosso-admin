@@ -12,22 +12,22 @@ This is a publication/authorization exception, **not evidence that manual certif
 
 ## Verified baseline facts (2026-12-23)
 
-- Previous formal release: `v0.7.25`. Target release: `1.0.0`.
+- Previous formal release: `v0.7.25`. Published release: `v1.0.0` at commit `68546040ad7011b79dcddff83aca2c864f57928a`.
 - Gosso server baseline: `v1.7.2`; its `docs/openapi.yaml` at tag `v1.7.2` declares OpenAPI `1.6.1`, and its migrations include `0025_login_background_base64_limit` (database schema `25`).
 - Frontend exact dependencies in `gosso-admin-frontend/package.json`: `@gosso/client` `0.9.3`, `@gouno/ui` `0.4.9`; Node.js `>=24.15 <25`.
-- `1.0.0` security baseline: Seed builder Go `1.27.5` and module floor Go `1.26.12`, with refreshed frontend dependencies and npm audit required to pass (landing in the parallel security change; final evidence is recorded by the release gates).
+- `1.0.0` security baseline: Seed builder Go `1.27.5` and module floor Go `1.26.12`, with refreshed frontend dependencies and npm audit passing (merged in #109; final exact-SHA evidence is recorded in [release evidence](release-evidence-1.0.0/release-evidence.md)).
 - `docs/ui/showcase-parity-certifications.json` remains `needs-manual-recertification`.
 
 ## Gate matrix
 
 | Gate | Status | Evidence | Owner-or-remaining-action |
 |---|---|---|---|
-| Automated CI (format, lint, typecheck, unit/coverage tests, build, Seed Go tests/vet) | **Pending — mandatory** | No final `1.0.0` release-commit run recorded yet. Historical `v0.7.25` receipts are not current evidence. | Release owner: run and record exact-SHA CI results after the security change and coordinator version bump land. |
-| Security, dependency and container scans (fail-closed npm audit, govulncheck, CodeQL, dependency review, image scans) | **Pending — mandatory** | 1.0 security baseline is Go `1.27.5` builder / Go `1.26.12` module floor with refreshed frontend dependencies. Final exact-SHA scan evidence is to be recorded. | Coordinator: confirm the parallel security change is merged, then record final exact-SHA Security/Images runs. |
-| Browser acceptance | **Pending — mandatory** | Historical `v0.7.25` browser receipts are not `1.0.0` evidence. | Release owner: record final exact-SHA Browser Acceptance run. |
-| Automated Showcase parity | **Pending — mandatory** | Automated parity is supporting evidence only; the ledger remains `needs-manual-recertification`. | Release owner: record final exact-SHA parity run. |
-| Released-Gosso compatibility | **Pending — mandatory** | Target baseline: Gosso `v1.7.2` (OpenAPI `1.6.1`, schema `25`, signed image digest referenced in `.env.production.example`). Final `1.0.0` run not yet recorded. | Release owner: record final exact-SHA compatibility run against the exact signed Gosso `v1.7.2` digest. |
-| Image publication, signatures, SBOMs, provenance and independent artifact verification | **Pending — mandatory** | No `1.0.0` tag, images or release artifacts exist yet. | Coordinator: tag/publish after merge, then record and independently verify exact digests, Cosign identity, SBOMs and provenance. |
+| Automated CI (format, lint, typecheck, unit/coverage tests, build, Seed Go tests/vet) | **Passed** | [CI run 51364294543](https://github.com/rushairer/gosso-admin/actions/runs/51364294543) on release commit `6854604`. | Complete — see [release evidence](release-evidence-1.0.0/release-evidence.md). |
+| Security, dependency and container scans (fail-closed npm audit, govulncheck, CodeQL, dependency review, image scans) | **Passed** | [Security run 51364294652](https://github.com/rushairer/gosso-admin/actions/runs/51364294652) on release commit `6854604`; Go `1.27.5` builder / Go `1.26.12` module floor with refreshed frontend dependencies. | Complete — see [release evidence](release-evidence-1.0.0/release-evidence.md). |
+| Browser acceptance | **Passed** | [UI Browser Acceptance run 51364294374](https://github.com/rushairer/gosso-admin/actions/runs/51364294374) on release commit `6854604`. | Complete. |
+| Automated Showcase parity | **Passed** | [Gosso Showcase Parity run 51364294685](https://github.com/rushairer/gosso-admin/actions/runs/51364294685) on release commit `6854604`; automated parity is supporting evidence only and the ledger remains `needs-manual-recertification`. | Complete for the automated gate. |
+| Released-Gosso compatibility | **Passed** | [Gosso Release Compatibility run 51364294346](https://github.com/rushairer/gosso-admin/actions/runs/51364294346) on release commit `6854604` against the signed Gosso `v1.7.2` baseline (OpenAPI `1.6.1`, schema `25`). | Complete. |
+| Image publication, signatures, SBOMs, provenance and independent artifact verification | **Published and independently verified** | Tag `v1.0.0` at `6854604`; [Images tag run 51364877151](https://github.com/rushairer/gosso-admin/actions/runs/51364877151); independent verification run [51365448556](https://github.com/rushairer/gouno-doc/actions/runs/51365448556); digests and receipts in [release evidence](release-evidence-1.0.0/release-evidence.md). | Complete. |
 | Manual-first Showcase certification | **Pending / exception** — ledger `needs-manual-recertification`; not performed; waived for publication only | [Showcase certification ledger](../ui/showcase-parity-certifications.json) and [recertification record](../ui/GOSSO_ADMIN_ECOSYSTEM_ALIGN_RECERTIFICATION_2026_11_03.md). No reviewer or direct human rendered review is claimed. | Maintainer: direct rendered review and separate sign-off remain outstanding; not required for `1.0.0` publication under the exception. |
 | External Staging acceptance | **Unverified / exception** — waived for publication only | No authorized Staging target, preflight, smoke or operator receipt exists for `1.0.0`. Historical [disposable local recovery](admin-disposable-recovery-2026-11-10.md) has a limited local scope only. | Maintainer/operator: provide an authorized target and receipts; not required for `1.0.0` publication under the exception. |
 | Target backup/restore/upgrade/rollback | **Unverified / exception** — waived for publication only | No target backup/restore, upgrade or rollback receipt exists for `1.0.0`. | Maintainer/operator: rehearse and record on an authorized target; not required for `1.0.0` publication under the exception. |
@@ -37,4 +37,4 @@ This is a publication/authorization exception, **not evidence that manual certif
 
 ## Completion terminology
 
-`Release Published` is separate from `Manual Certification Ready`, `Staging Ready`, `Recovery Verified` and `Production Deployed`. Publication under the maintainer exception does not change those statuses. Final automated checks remain mandatory and must be recorded for the exact release commit.
+`Release Published` is **YES** for `v1.0.0` at `6854604`. It remains separate from `Manual Certification Ready`, `Staging Ready`, `Recovery Verified` and `Production Deployed`, which stay unverified/not performed as recorded above. Publication under the maintainer exception does not change those statuses.
