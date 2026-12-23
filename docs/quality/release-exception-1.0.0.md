@@ -23,11 +23,11 @@ This authorizes proceeding with the `1.0.0` release publication and its document
 - Target release: `1.0.0`; previous formal release: `v0.7.25`.
 - Gosso baseline: `v1.7.2`, OpenAPI `1.6.1` (verified from `docs/openapi.yaml` at tag `v1.7.2`), database schema `25` (migrations through `0025_login_background_base64_limit`).
 - Frontend exact dependencies: `@gosso/client` `0.9.3`, `@gouno/ui` `0.4.9`; Node.js `>=24.15 <25`.
-- Security baseline for `1.0.0`: Seed builder Go `1.27.5`, module floor Go `1.26.12`, refreshed frontend dependencies with npm audit required to pass. Exact final lockfile, workflow and image evidence is recorded by the release gates; no future digest is asserted here.
+- Security baseline for `1.0.0`: Seed builder Go `1.27.5`, module floor Go `1.26.12`, refreshed frontend dependencies with npm audit passing. Exact final lockfile, workflow, image digest and independent verification evidence is recorded in [release evidence](release-evidence-1.0.0/release-evidence.md).
 
 ## Status retained honestly
 
-- **Automated CI/security/image/browser/parity:** pending final exact-SHA evidence for the release commit. These gates are not waived and must pass.
+- **Release publication:** `v1.0.0` published on 2026-12-23 at release commit `68546040ad7011b79dcddff83aca2c864f57928a`; exact-SHA automated gates passed and independent artifact verification succeeded — see [release evidence](release-evidence-1.0.0/release-evidence.md).
 - **Manual-first Showcase certification:** not performed; ledger remains `needs-manual-recertification`; waived for publication only.
 - **External Staging, target backup/restore, upgrade/rollback:** unverified; waived for publication only.
 - **Production deployment:** not authorized and not performed.
@@ -35,4 +35,4 @@ This authorizes proceeding with the `1.0.0` release publication and its document
 
 ## Completion terminology
 
-Publication may proceed under this exception after the final automated checks. `Release Published` is separate from `Manual Certification Ready`, `Staging Ready`, `Recovery Verified` and `Production Deployed`. Full original release-train quality closure remains incomplete until those actual receipts exist.
+Publication proceeded under this exception after the final automated checks and independent artifact verification. `Release Published` is separate from `Manual Certification Ready`, `Staging Ready`, `Recovery Verified` and `Production Deployed`. Full original release-train quality closure remains incomplete until those actual receipts exist.

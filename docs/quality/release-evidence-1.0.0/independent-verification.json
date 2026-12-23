@@ -1,0 +1,143 @@
+{
+  "repo": "rushairer/gosso-admin",
+  "tag": "v1.0.0",
+  "sha": "68546040ad7011b79dcddff83aca2c864f57928a",
+  "release_url": "https://github.com/rushairer/gosso-admin/releases/tag/v1.0.0",
+  "assets": [
+    {
+      "name": "frontend-identity-admin.digest.txt",
+      "sha256": "e51ab2a0e7bab30d7a5f185e9ca61b1af8b0c6653608de85836728e26bcb8c96",
+      "api_digest_verified": true
+    },
+    {
+      "name": "frontend.digest.txt",
+      "sha256": "d54e9f6fde56f19219ca899748931ac6a2bbab3443545ece74d4ef3ef7ad0cbd",
+      "api_digest_verified": true
+    },
+    {
+      "name": "sbom-frontend-68546040ad7011b79dcddff83aca2c864f57928a.cyclonedx.json",
+      "sha256": "edd97769579587947f3c123b127b5668d0fe0e25c29957223ffa3df265894f4f",
+      "api_digest_verified": true
+    },
+    {
+      "name": "sbom-frontend-68546040ad7011b79dcddff83aca2c864f57928a.spdx.json",
+      "sha256": "bf34c2c621634a864c644d923b06618dcc82a1204e94f0b68c577ca723cbb811",
+      "api_digest_verified": true
+    },
+    {
+      "name": "sbom-frontend-identity-admin-68546040ad7011b79dcddff83aca2c864f57928a.cyclonedx.json",
+      "sha256": "c35ee3def7aef95a74bbd824f7e02114819efa4a14328c9eb49b8b9be77662fd",
+      "api_digest_verified": true
+    },
+    {
+      "name": "sbom-frontend-identity-admin-68546040ad7011b79dcddff83aca2c864f57928a.spdx.json",
+      "sha256": "ccee2015a0f43d8491cefaec802edc1e6d767fbc1c86d8222abc0c4775d3d864",
+      "api_digest_verified": true
+    },
+    {
+      "name": "sbom-seed-68546040ad7011b79dcddff83aca2c864f57928a.cyclonedx.json",
+      "sha256": "088d259d2992e78e8cdc1dd63d61e4eb85522002b7d0ad96b7795b5d09ddf7cf",
+      "api_digest_verified": true
+    },
+    {
+      "name": "sbom-seed-68546040ad7011b79dcddff83aca2c864f57928a.spdx.json",
+      "sha256": "afb6202ea2e883da3de080548b60a06bc24a7efa8a5fcd356e401c34bd965dc1",
+      "api_digest_verified": true
+    },
+    {
+      "name": "seed.digest.txt",
+      "sha256": "e7da02ec8da2da7190714ae22203ae9a7ea4115bfc8bc728b86c4e14c6ff9509",
+      "api_digest_verified": true
+    }
+  ],
+  "images": [
+    {
+      "kind": "frontend",
+      "image": "ghcr.io/rushairer/gosso-admin-frontend@sha256:a333cbbd18601a6451fe48dca1d2113f4cfcd2fc54ef3f0fa914072a5052e0ca",
+      "tag_resolves_to_digest": true,
+      "cosign_identity": "https://github.com/rushairer/gosso-admin/.github/workflows/images.yml@refs/tags/v1.0.0",
+      "cosign_verified": true,
+      "sbom_formats": [
+        "CycloneDX",
+        "SPDX"
+      ],
+      "platforms": [
+        {
+          "arch": "amd64",
+          "digest": "sha256:25d430c960483e0334d31d70e8ed6fb4b66c9908cb6d9a3a1993d4183b706b89",
+          "source_sha": "68546040ad7011b79dcddff83aca2c864f57928a",
+          "qualification": "Local-directory build: declared VCS source/revision cross-checked in BuildKit metadata, root request args and OCI labels; not a Git material content-hash claim."
+        },
+        {
+          "arch": "arm64",
+          "digest": "sha256:84213062d170005a0b0192bd6354ad6c8ce488bf0985a6d3be86eeb9b5220878",
+          "source_sha": "68546040ad7011b79dcddff83aca2c864f57928a",
+          "qualification": "Local-directory build: declared VCS source/revision cross-checked in BuildKit metadata, root request args and OCI labels; not a Git material content-hash claim."
+        }
+      ]
+    },
+    {
+      "kind": "frontend-identity-admin",
+      "image": "ghcr.io/rushairer/gosso-admin-frontend-identity-admin@sha256:8b5394893af00884a294a126996f6d92e7e217dfa9894ffbebebe3367331075c",
+      "tag_resolves_to_digest": true,
+      "cosign_identity": "https://github.com/rushairer/gosso-admin/.github/workflows/images.yml@refs/tags/v1.0.0",
+      "cosign_verified": true,
+      "sbom_formats": [
+        "CycloneDX",
+        "SPDX"
+      ],
+      "platforms": [
+        {
+          "arch": "amd64",
+          "digest": "sha256:0499fd84316330da7a706f1728a823d1181825b94da51f7f5c127378518c4056",
+          "source_sha": "68546040ad7011b79dcddff83aca2c864f57928a",
+          "qualification": "Local-directory build: declared VCS source/revision cross-checked in BuildKit metadata, root request args and OCI labels; not a Git material content-hash claim."
+        },
+        {
+          "arch": "arm64",
+          "digest": "sha256:dfb2e5343b2ef1e1a550a8847953f4a2ff487d675990967d75711d9b2718087b",
+          "source_sha": "68546040ad7011b79dcddff83aca2c864f57928a",
+          "qualification": "Local-directory build: declared VCS source/revision cross-checked in BuildKit metadata, root request args and OCI labels; not a Git material content-hash claim."
+        }
+      ]
+    },
+    {
+      "kind": "seed",
+      "image": "ghcr.io/rushairer/gosso-admin-seed@sha256:ee346ff6aaae1e5080f4c86606ea57e101610657ffc782e60712d26b5e8b10b4",
+      "tag_resolves_to_digest": true,
+      "cosign_identity": "https://github.com/rushairer/gosso-admin/.github/workflows/images.yml@refs/tags/v1.0.0",
+      "cosign_verified": true,
+      "sbom_formats": [
+        "CycloneDX",
+        "SPDX"
+      ],
+      "platforms": [
+        {
+          "arch": "amd64",
+          "digest": "sha256:7ad277bd4e83364447d3135ffbfff18dab334416032cadc5c80f590d25e85df9",
+          "source_sha": "68546040ad7011b79dcddff83aca2c864f57928a",
+          "qualification": "Local-directory build: declared VCS source/revision cross-checked in BuildKit metadata, root request args and OCI labels; not a Git material content-hash claim."
+        },
+        {
+          "arch": "arm64",
+          "digest": "sha256:4cc0103613419c1138f17d8cada65044f2b0debcc05f9f191f7555068cfd1b99",
+          "source_sha": "68546040ad7011b79dcddff83aca2c864f57928a",
+          "qualification": "Local-directory build: declared VCS source/revision cross-checked in BuildKit metadata, root request args and OCI labels; not a Git material content-hash claim."
+        }
+      ]
+    }
+  ],
+  "manual_certification": "not verified; maintainer publication exception",
+  "staging": "not verified; maintainer publication exception",
+  "production_deployed": false,
+  "publication_workflow": {
+    "id": 51364877151,
+    "url": "https://github.com/rushairer/gosso-admin/actions/runs/51364877151",
+    "sha": "68546040ad7011b79dcddff83aca2c864f57928a"
+  },
+  "independent_verifier": {
+    "repo": "rushairer/gouno-doc",
+    "source_sha": "c2de96e0b916ec8946ae4e4ff882d937b57f86d1",
+    "run_id": "51365448556"
+  }
+}

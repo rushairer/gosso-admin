@@ -15,7 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - First stable `1.0.0` release baseline with a documented support and LTS policy in `docs/SUPPORT.md` and a `1.0.x` compatibility baseline for Gosso `v1.7.2` (OpenAPI `1.6.1`, database schema `25`).
-- Explicit `1.0.0` release gate matrix in `docs/quality/release-plan-1.0.md` and publication exception record in `docs/quality/release-exception-1.0.0.md`.
+- Explicit `1.0.0` release gate matrix in `docs/quality/release-plan-1.0.md`, publication exception record in `docs/quality/release-exception-1.0.0.md`, and exact release evidence in `docs/quality/release-evidence-1.0.0/release-evidence.md`.
 
 ### Changed
 
@@ -26,11 +26,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Security
 
-- `1.0.0` security baseline: Seed uses a Go `1.27.5` builder with a Go `1.26.12` module floor, and frontend dependencies are refreshed with npm audit required to pass (final exact dependency, scan and image evidence is recorded by the release gates).
+- `1.0.0` security baseline: Seed uses a Go `1.27.5` builder with a Go `1.26.12` module floor, and frontend dependencies are refreshed with npm audit required to pass; exact dependency, scan, image and independent verification evidence is recorded in [release evidence](docs/quality/release-evidence-1.0.0/release-evidence.md).
 
 ### Release notes
 
-- Published under the 2026-12-23 maintainer publication exception. Manual-first Showcase recertification remains `needs-manual-recertification` and external Staging, backup/restore, upgrade/rollback remain unverified; production deployment has not been authorized or performed. Automated CI, security, image, browser, parity and released-Gosso compatibility gates remain mandatory for the final release commit.
+- Published as [v1.0.0](https://github.com/rushairer/gosso-admin/releases/tag/v1.0.0) at release commit `68546040ad7011b79dcddff83aca2c864f57928a` under the 2026-12-23 maintainer publication exception, after mandatory CI, security, image, browser, parity and released-Gosso compatibility gates passed for that exact commit and independent artifact verification succeeded. Manual-first Showcase recertification remains `needs-manual-recertification` and external Staging, backup/restore, upgrade/rollback remain unverified; production deployment has not been authorized or performed.
 
 ## [0.7.25] - 2026-11-11
 

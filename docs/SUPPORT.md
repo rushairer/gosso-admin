@@ -23,7 +23,7 @@ There is **no commercial support SLA** and no paid support tier. Response target
 
 For the `1.0.0` baseline, `1.0.x` is the supported line. When a newer `1.x` minor is published, the previous minor remains eligible for critical security fixes for 90 days on a best-effort basis and then moves to unsupported. Upgrade paths, schema changes and compatibility baselines are documented in [COMPATIBILITY.md](COMPATIBILITY.md) and [CHANGELOG.md](../CHANGELOG.md).
 
-The supported `1.0.x` release baseline is prepared against Gosso `v1.7.2` (OpenAPI `1.6.1`, database schema `25`), `@gosso/client` `0.9.3`, `@gouno/ui` `0.4.9`, and Node.js `>=24.15 <25`. Compatibility must be established with the exact released artifacts and lockfile; see [COMPATIBILITY.md](COMPATIBILITY.md).
+The supported `1.0.x` release baseline is published as `v1.0.0` and targets Gosso `v1.7.2` (OpenAPI `1.6.1`, database schema `25`), `@gosso/client` `0.9.3`, `@gouno/ui` `0.4.9`, and Node.js `>=24.15 <25`. Compatibility must be established with the exact released artifacts and lockfile; see [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ## Security fixes
 
