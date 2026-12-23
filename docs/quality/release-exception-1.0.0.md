@@ -1,0 +1,38 @@
+# GOSSO Admin 1.0.0 maintainer-directed publication exception — 2026-12-23
+
+## Authorization and scope
+
+On 2026-12-23, the maintainer delegated the `1.0.0` release work with this instruction:
+
+> 我现在把所有事宜全权委托给你了，如何利用Orca的特性发挥最大能力你来决定和推进。我只要一个结果：1.0发版。
+
+This authorizes proceeding with the `1.0.0` release publication and its documentation, and accepts the outstanding manual and Staging risk for this release only. It is an explicit publication/authorization exception, **not evidence that an unperformed check passed**.
+
+## Scope
+
+- **Publication authorization:** release documentation, compatibility/support metadata, version bump, tag, publication workflow and release artifacts for `1.0.0` may proceed under this delegation after mandatory automated gates pass.
+- **Automated gates remain mandatory:** CI, security/dependency/image scans, browser acceptance, automated Showcase parity and released-Gosso compatibility must pass for the final release commit. Failed scans, signatures or publication workflows are not waived and must not be hidden.
+- **Manual-first Showcase human certification is waived for publication only.** The certification ledger remains `needs-manual-recertification`. No reviewer, direct human rendered review or certification is fabricated.
+- **External Staging and target recovery/upgrade/rollback are waived for publication only.** Target Staging preflight/smoke, backup/restore, upgrade and rollback acceptance remain unperformed and unverified. Existing isolated local recovery evidence retains its original limited scope and does not fill the Staging gate.
+- **No production deployment is authorized or performed.** Production remains a separate state requiring explicit named authorization and its own receipts.
+- Existing checklist rows for unperformed work remain unchecked. This exception does not change runtime security controls, tests, thresholds, certification policy or repository rules.
+- Any independent approval absent from the release metadata PR is part of the requested publication exception; GitHub-enforced rules remain intact.
+
+## Verified baseline facts
+
+- Target release: `1.0.0`; previous formal release: `v0.7.25`.
+- Gosso baseline: `v1.7.2`, OpenAPI `1.6.1` (verified from `docs/openapi.yaml` at tag `v1.7.2`), database schema `25` (migrations through `0025_login_background_base64_limit`).
+- Frontend exact dependencies: `@gosso/client` `0.9.3`, `@gouno/ui` `0.4.9`; Node.js `>=24.15 <25`.
+- Security baseline for `1.0.0`: Seed builder Go `1.27.5`, module floor Go `1.26.12`, refreshed frontend dependencies with npm audit required to pass. Exact final lockfile, workflow and image evidence is recorded by the release gates; no future digest is asserted here.
+
+## Status retained honestly
+
+- **Automated CI/security/image/browser/parity:** pending final exact-SHA evidence for the release commit. These gates are not waived and must pass.
+- **Manual-first Showcase certification:** not performed; ledger remains `needs-manual-recertification`; waived for publication only.
+- **External Staging, target backup/restore, upgrade/rollback:** unverified; waived for publication only.
+- **Production deployment:** not authorized and not performed.
+- **Support/LTS policy:** documented in [docs/SUPPORT.md](../SUPPORT.md) and [SECURITY.md](../../SECURITY.md); no commercial SLA and no separately maintained commercial LTS branch.
+
+## Completion terminology
+
+Publication may proceed under this exception after the final automated checks. `Release Published` is separate from `Manual Certification Ready`, `Staging Ready`, `Recovery Verified` and `Production Deployed`. Full original release-train quality closure remains incomplete until those actual receipts exist.

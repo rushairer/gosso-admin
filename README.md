@@ -2,7 +2,7 @@
 
 GOSSO Admin Console is a self-hosted identity administration client for the `gosso` OpenID Connect / OAuth 2.0 provider. This repository owns the React admin console, a first-run seeder, local compose wiring, and an Nginx same-origin gateway. The Gosso server is consumed as a versioned container image instead of a source submodule.
 
-The P0 goal of this repository is a professional, testable release baseline: local users can try it quickly, operators get clear production guardrails, and contributors can verify the critical authentication and administration paths.
+The `1.0.0` release goal is a professional, testable release baseline: local users can try it quickly, operators get clear production guardrails, and contributors can verify the critical authentication and administration paths.
 
 ## What Is Included
 
@@ -11,7 +11,7 @@ The P0 goal of this repository is a professional, testable release baseline: loc
 - Local stack wiring: PostgreSQL, Redis, Mailpit, Gosso image, admin frontend, and same-origin gateway.
 - Operations: preflight checks, smoke checks, Dockerfile for the admin frontend, and Dockerfile for the seeder.
 
-For current/archived document ownership, see [the documentation index](docs/README.md). The formal v0.7.25 release is [published](https://github.com/rushairer/gosso-admin/releases/tag/v0.7.25); publication alone does not certify external Staging or production deployment.
+For current/archived document ownership, see [the documentation index](docs/README.md). The previous formal release is [v0.7.25](https://github.com/rushairer/gosso-admin/releases/tag/v0.7.25). The current release baseline is `1.0.0`, prepared against Gosso `v1.7.2` (OpenAPI `1.6.1`, schema `25`), `@gosso/client` `0.9.3` and `@gouno/ui` `0.4.9`; publication is authorized under the [2026-12-23 maintainer exception](docs/quality/release-exception-1.0.0.md) once mandatory automated gates pass. Manual Showcase certification and external Staging acceptance remain unverified, and no production deployment is authorized or performed.
 
 ## Architecture
 
@@ -176,8 +176,10 @@ For production, keep Swagger behind administrative network controls or disable i
 
 ## Release Status
 
-This is an actively maintained identity administration frontend. Use the current changelog, compatibility file and release checklist rather than treating historical P0 milestone wording as current release certification. SAML, SCIM, LDAP/AD and conditional access are outside the verified functionality of this documentation snapshot.
+This is an actively maintained identity administration frontend. The `1.0.0` release baseline targets Gosso `v1.7.2`, `@gosso/client` `0.9.3` and `@gouno/ui` `0.4.9`, with the Go `1.27.5` builder / Go `1.26.12` module-floor security baseline for Seed and refreshed frontend dependencies. See [CHANGELOG.md](CHANGELOG.md), [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md), [docs/SUPPORT.md](docs/SUPPORT.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+
+Publication of `1.0.0` is proceeding under an explicit maintainer publication exception recorded in [docs/quality/release-exception-1.0.0.md](docs/quality/release-exception-1.0.0.md). The remaining gates are tracked in [docs/quality/release-plan-1.0.md](docs/quality/release-plan-1.0.md): automated CI/security/image/browser/parity evidence must be recorded for the final release commit; manual-first Showcase certification remains `needs-manual-recertification` and unverified; external Staging, backup/restore, upgrade/rollback remain unverified; and production deployment has not been authorized or performed. Automated green results do not replace manual certification or Staging acceptance. SAML, SCIM, LDAP/AD and conditional access are outside the verified functionality of this documentation snapshot.
 
 ## Community and license
 
-GOSSO Admin is licensed under Apache-2.0. Please read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [SUPPORT.md](SUPPORT.md), and [ROADMAP.md](ROADMAP.md) before contributing or reporting a problem.
+GOSSO Admin is licensed under Apache-2.0. Please read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [SUPPORT.md](docs/SUPPORT.md), and [ROADMAP.md](ROADMAP.md) before contributing or reporting a problem.
